@@ -1,0 +1,331 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "sebastian/diff": "9.0.1"
+        }
+    },
+    "group": "differ",
+    "cases": [
+        {
+            "id": "differ-single-char-change",
+            "out": {
+                "entries": [
+                    [
+                        "a",
+                        2
+                    ],
+                    [
+                        "b",
+                        1
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-both-empty-strings",
+            "out": {
+                "entries": []
+            }
+        },
+        {
+            "id": "differ-identical-multiline",
+            "out": {
+                "entries": [
+                    [
+                        "one\n",
+                        0
+                    ],
+                    [
+                        "two\n",
+                        0
+                    ],
+                    [
+                        "three\n",
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-split-lf-only",
+            "out": {
+                "entries": [
+                    [
+                        "A\n",
+                        0
+                    ],
+                    [
+                        "B\n",
+                        2
+                    ],
+                    [
+                        "X\n",
+                        1
+                    ],
+                    [
+                        "\n",
+                        0
+                    ],
+                    [
+                        "C\n",
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-split-mixed-endings-in-one-input",
+            "out": {
+                "entries": [
+                    [
+                        "A\r\n",
+                        0
+                    ],
+                    [
+                        "B\n",
+                        0
+                    ],
+                    [
+                        "\n",
+                        0
+                    ],
+                    [
+                        "C\r",
+                        2
+                    ],
+                    [
+                        "D\r",
+                        1
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-split-leading-newline-no-trailing",
+            "out": {
+                "entries": [
+                    [
+                        "\n",
+                        0
+                    ],
+                    [
+                        "A\r\n",
+                        0
+                    ],
+                    [
+                        "B\n",
+                        2
+                    ],
+                    [
+                        "X\n",
+                        1
+                    ],
+                    [
+                        "\n",
+                        0
+                    ],
+                    [
+                        "C",
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-split-embedded-cr-before-lf",
+            "out": {
+                "entries": [
+                    [
+                        "A\n",
+                        2
+                    ],
+                    [
+                        "B\n",
+                        2
+                    ],
+                    [
+                        "A\rB\n",
+                        1
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-split-embedded-cr-no-lf",
+            "out": {
+                "entries": [
+                    [
+                        "A\rB",
+                        2
+                    ],
+                    [
+                        "A\rC",
+                        1
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-line-ending-warning-crlf-vs-lf",
+            "out": {
+                "entries": [
+                    [
+                        "#Warning: Strings contain different line endings!\n",
+                        3
+                    ],
+                    [
+                        "header\r\n",
+                        2
+                    ],
+                    [
+                        "header\n",
+                        1
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-line-ending-warning-cr-vs-lf",
+            "out": {
+                "entries": [
+                    [
+                        "#Warning: Strings contain different line endings!\n",
+                        3
+                    ],
+                    [
+                        "line1\r",
+                        2
+                    ],
+                    [
+                        "line1\n",
+                        1
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-line-ending-warning-suppressed-single-line-no-break",
+            "out": {
+                "entries": [
+                    [
+                        "line1",
+                        2
+                    ],
+                    [
+                        "line1\n",
+                        1
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-line-ending-warning-same-mixed-set-no-warning",
+            "out": {
+                "entries": [
+                    [
+                        "a\r\n",
+                        0
+                    ],
+                    [
+                        "b\n",
+                        2
+                    ],
+                    [
+                        "c\n",
+                        1
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-line-ending-warning-subset-triggers-warning",
+            "out": {
+                "entries": [
+                    [
+                        "#Warning: Strings contain different line endings!\n",
+                        3
+                    ],
+                    [
+                        "a\r\n",
+                        2
+                    ],
+                    [
+                        "a\n",
+                        1
+                    ],
+                    [
+                        "b\n",
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-array-basic",
+            "out": {
+                "entries": [
+                    [
+                        "one",
+                        0
+                    ],
+                    [
+                        "two",
+                        2
+                    ],
+                    [
+                        "four",
+                        1
+                    ],
+                    [
+                        "three",
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-array-line-ending-warning",
+            "out": {
+                "entries": [
+                    [
+                        "#Warning: Strings contain different line endings!\n",
+                        3
+                    ],
+                    [
+                        "line\r\n",
+                        2
+                    ],
+                    [
+                        "line\n",
+                        1
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "differ-utf8-multibyte",
+            "out": {
+                "entries": [
+                    [
+                        "café\n",
+                        0
+                    ],
+                    [
+                        "naïve\n",
+                        2
+                    ],
+                    [
+                        "résumé\n",
+                        1
+                    ],
+                    [
+                        "日本語\n",
+                        0
+                    ]
+                ]
+            }
+        }
+    ]
+}

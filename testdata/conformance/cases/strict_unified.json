@@ -1,0 +1,317 @@
+{
+  "group": "strict_unified",
+  "cases": [
+    {
+      "id": "strict-basic-no-newline",
+      "op": "strict_unified",
+      "from": "a",
+      "to": "b",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-identical-returns-empty",
+      "op": "strict_unified",
+      "from": "1\n2\n",
+      "to": "1\n2\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-identical-no-trailing-newline",
+      "op": "strict_unified",
+      "from": "1\n2",
+      "to": "1\n2",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-both-empty",
+      "op": "strict_unified",
+      "from": "",
+      "to": "",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-empty-to-lines",
+      "op": "strict_unified",
+      "from": "",
+      "to": "\nA\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-lines-to-empty",
+      "op": "strict_unified",
+      "from": "\nA\n",
+      "to": "",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-sample-six-lines",
+      "op": "strict_unified",
+      "from": "1\n2\n3\n4\n5\n6\n",
+      "to": "1\n2\n3\nX\n5\n6\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-multiple-hunks-blank-lines",
+      "op": "strict_unified",
+      "from": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nB\n",
+      "to": "b\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nA\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-file-dates-no-collapse",
+      "op": "strict_unified",
+      "from": "B\n",
+      "to": "X\n",
+      "options": {
+        "fromFile": "original.txt",
+        "fromFileDate": "2026-01-15 10:00:00 +0000",
+        "toFile": "updated.txt",
+        "toFileDate": "2026-01-16 12:30:00 +0000",
+        "collapseRanges": false
+      }
+    },
+    {
+      "id": "strict-collapse-ranges-true",
+      "op": "strict_unified",
+      "from": "B\n",
+      "to": "X\n",
+      "options": {
+        "fromFile": "input.txt",
+        "toFile": "output.txt",
+        "collapseRanges": true
+      }
+    },
+    {
+      "id": "strict-embedded-cr-in-line",
+      "op": "strict_unified",
+      "from": "A\nB\n",
+      "to": "A\rB\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-lf-to-cr",
+      "op": "strict_unified",
+      "from": "\n",
+      "to": "\r",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-cr-to-lf",
+      "op": "strict_unified",
+      "from": "\r",
+      "to": "\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-from-missing-eof-newline",
+      "op": "strict_unified",
+      "from": "X\nA\nA",
+      "to": "X\nA\nB\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-to-missing-eof-newline",
+      "op": "strict_unified",
+      "from": "A\nA\nA\n",
+      "to": "A\nA\nB",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-context-zero",
+      "op": "strict_unified",
+      "from": "1\n2\n3\nX\n5\n6\n7\n8\n9\n0\n",
+      "to": "1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt", "contextLines": 0}
+    },
+    {
+      "id": "strict-context-one",
+      "op": "strict_unified",
+      "from": "1\n2\n3\nX\n5\n6\n7\n8\n9\n0\n",
+      "to": "1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt", "contextLines": 1}
+    },
+    {
+      "id": "strict-context-large",
+      "op": "strict_unified",
+      "from": "1\n2\n3\nX\n5\n6\n7\n8\n9\n0\n",
+      "to": "1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt", "contextLines": 999}
+    },
+    {
+      "id": "strict-threshold-two-context-one",
+      "op": "strict_unified",
+      "from": "1\nX\n3\nY\n5\n6\n7\n8\nX\n0\n",
+      "to": "1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n",
+      "options": {
+        "fromFile": "input.txt",
+        "toFile": "output.txt",
+        "commonLineThreshold": 2,
+        "contextLines": 1
+      }
+    },
+    {
+      "id": "strict-threshold-one-context-zero",
+      "op": "strict_unified",
+      "from": "1\nX\n3\nY\n5\n6\n7\n8\nX\n0\n",
+      "to": "1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n",
+      "options": {
+        "fromFile": "input.txt",
+        "toFile": "output.txt",
+        "commonLineThreshold": 1,
+        "contextLines": 0
+      }
+    },
+    {
+      "id": "strict-eof-context-cutoff-without-warning",
+      "op": "strict_unified",
+      "from": "A\nB\nC\nD\nE\nF\nX\nG\nH\nI\nJ\nK\nL\nM",
+      "to": "A\nB\nC\nD\nE\nF\nY\nG\nH\nI\nJ\nK\nL\nM",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt", "contextLines": 7}
+    },
+    {
+      "id": "strict-eof-context-cutoff-with-warning",
+      "op": "strict_unified",
+      "from": "A\nB\nC\nD\nE\nF\nX\nG\nH\nI\nJ\nK\nL\nM",
+      "to": "A\nB\nC\nD\nE\nF\nY\nG\nH\nI\nJ\nK\nL\nM",
+      "options": {
+        "fromFile": "input.txt",
+        "toFile": "output.txt",
+        "contextLines": 10000,
+        "commonLineThreshold": 10000
+      }
+    },
+    {
+      "id": "strict-custom-header",
+      "op": "strict_unified",
+      "from": "a\n",
+      "to": "b\n",
+      "options": {"header": "--- Expected\n+++ Actual\n"}
+    },
+    {
+      "id": "strict-custom-header-precedence",
+      "op": "strict_unified",
+      "from": "a\n",
+      "to": "b\n",
+      "options": {"header": "CUSTOM\n", "fromFile": "ignored.txt", "toFile": "ignored.txt"}
+    },
+    {
+      "id": "strict-custom-header-no-trailing-newline",
+      "op": "strict_unified",
+      "from": "a\n",
+      "to": "b\n",
+      "options": {"header": "NO TRAILING NEWLINE"}
+    },
+    {
+      "id": "strict-empty-header",
+      "op": "strict_unified",
+      "from": "a\n",
+      "to": "b\n",
+      "options": {"header": ""}
+    },
+    {
+      "id": "strict-no-line-numbers",
+      "op": "strict_unified",
+      "from": "a\nb\nc\nd\ne\nf\ng\nh\ni\nj\nk\n",
+      "to": "a\np\nc\nd\ne\nf\ng\nh\ni\nw\nk\n",
+      "options": {
+        "fromFile": "Original",
+        "toFile": "New",
+        "addLineNumbers": false
+      }
+    },
+    {
+      "id": "strict-suppress-eof-warning",
+      "op": "strict_unified",
+      "from": "a",
+      "to": "b",
+      "options": {
+        "fromFile": "input.txt",
+        "toFile": "output.txt",
+        "emitNoLineEndEofWarning": false
+      }
+    },
+    {
+      "id": "strict-emit-line-end-warning-enabled",
+      "op": "strict_unified",
+      "from": "foo\r\n",
+      "to": "foo\n",
+      "options": {
+        "fromFile": "input.txt",
+        "toFile": "output.txt",
+        "addLineNumbers": false,
+        "emitDiffLineEndWarning": true
+      }
+    },
+    {
+      "id": "strict-emit-line-end-warning-mixed-crlf-cr",
+      "op": "strict_unified",
+      "from": "a\r\n",
+      "to": "\nc\r",
+      "options": {
+        "fromFile": "Original",
+        "toFile": "New",
+        "addLineNumbers": false,
+        "emitDiffLineEndWarning": true
+      }
+    },
+    {
+      "id": "strict-emit-line-end-warning-suppressed-default",
+      "op": "strict_unified",
+      "from": "foo\r\n",
+      "to": "foo\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-array-diff",
+      "op": "strict_unified",
+      "from": ["one"],
+      "to": ["two"],
+      "options": {
+        "fromFile": "Original",
+        "toFile": "New",
+        "addLineNumbers": false,
+        "emitDiffLineEndWarning": true
+      }
+    },
+    {
+      "id": "strict-reuse-builder",
+      "op": "strict_unified_reuse",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"},
+      "calls": [
+        {"from": "A\nB\n", "to": "A\nX\n"},
+        {"from": "A\n", "to": "A\n"},
+        {"from": "C\n", "to": "D\n"}
+      ]
+    },
+    {
+      "id": "strict-empty-entries",
+      "op": "strict_unified_empty_entries",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-config-missing-from-file",
+      "op": "strict_unified_config_error",
+      "options": {}
+    },
+    {
+      "id": "strict-config-missing-to-file",
+      "op": "strict_unified_config_error",
+      "options": {"fromFile": "input.txt"}
+    },
+    {
+      "id": "strict-config-zero-threshold",
+      "op": "strict_unified_config_error",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt", "commonLineThreshold": 0}
+    },
+    {
+      "id": "strict-config-negative-threshold",
+      "op": "strict_unified_config_error",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt", "commonLineThreshold": -2}
+    },
+    {
+      "id": "strict-config-negative-context",
+      "op": "strict_unified_config_error",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt", "contextLines": -1}
+    }
+  ]
+}

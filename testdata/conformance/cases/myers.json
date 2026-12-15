@@ -1,0 +1,77 @@
+{
+  "group": "myers",
+  "cases": [
+    {
+      "id": "myers-both-empty",
+      "op": "myers_calculate",
+      "from": [],
+      "to": []
+    },
+    {
+      "id": "myers-from-empty",
+      "op": "myers_calculate",
+      "from": [],
+      "to": ["alpha", "beta"]
+    },
+    {
+      "id": "myers-to-empty",
+      "op": "myers_calculate",
+      "from": ["alpha", "beta"],
+      "to": []
+    },
+    {
+      "id": "myers-identical-small",
+      "op": "myers_calculate",
+      "from": ["a", "b", "c"],
+      "to": ["a", "b", "c"]
+    },
+    {
+      "id": "myers-completely-distinct",
+      "op": "myers_calculate",
+      "from": ["A", "B", "C"],
+      "to": ["D", "E", "F"]
+    },
+    {
+      "id": "myers-single-substitution-middle",
+      "op": "myers_calculate",
+      "from": ["a", "b", "c"],
+      "to": ["a", "d", "c"]
+    },
+    {
+      "id": "myers-strict-string-comparison",
+      "op": "myers_calculate",
+      "from": ["5"],
+      "to": ["05"]
+    },
+    {
+      "id": "myers-reversed-eight",
+      "op": "myers_calculate",
+      "from": ["1", "2", "3", "4", "5", "6", "7", "8"],
+      "to": ["8", "7", "6", "5", "4", "3", "2", "1"]
+    },
+    {
+      "id": "myers-interleaved-normalization",
+      "op": "myers_calculate",
+      "from": ["a", "b", "c", "a", "b", "b", "a"],
+      "to": ["c", "b", "a", "b", "a", "c"]
+    },
+    {
+      "id": "myers-repeated-tokens-even-delta",
+      "op": "myers_calculate",
+      "from": ["x", "a", "b", "x", "c", "d", "x"],
+      "to": ["x", "b", "c", "x", "d", "e", "x"]
+    },
+    {
+      "id": "myers-repeated-tokens-odd-delta",
+      "op": "myers_calculate",
+      "from": ["a", "b", "c", "d", "e"],
+      "to": ["b", "x", "d", "y", "e", "z"]
+    },
+    {
+      "id": "myers-prefix-suffix-insert-delete",
+      "op": "myers_calculate",
+      "from": ["h1", "h2", "old1", "mid", "old2", "t1", "t2"],
+      "to": ["h1", "h2", "new1", "new2", "mid", "t1", "t2"]
+    }
+  ]
+}

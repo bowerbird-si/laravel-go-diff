@@ -602,3 +602,25 @@ func TestStrictUnifiedDiffOutputBuilder(t *testing.T) {
 		wg.Wait()
 	})
 }
+
+type summaryOutputBuilder struct{}
+
+func (summaryOutputBuilder) GetDiff(entries []diff.Entry) string {
+	var added, removed int
+	for _, e := range entries {
+		switch e.Op {
+		case diff.Added:
+			added++
+		case diff.Removed:
+			removed++
+		}
+	}
+	return "+" + strconv.Itoa(added) + " -" + strconv.Itoa(removed)
+}
+
+func TestCustomOutputBuilder(t *testing.T) {
+	differ := diff.NewDiffer(summaryOutputBuilder{})
+	if got, want := differ.Diff("a\nb\n", "a\nc\nd\n"), "+2 -1"; got != want {
+		t.Fatalf("custom builder output = %q, want %q", got, want)
+	}
+}

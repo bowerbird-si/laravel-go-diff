@@ -1,0 +1,60 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "sebastian/diff": "9.0.1"
+        }
+    },
+    "group": "diff_only",
+    "cases": [
+        {
+            "id": "diff-only-default-header",
+            "out": {
+                "diff": "--- Original\n+++ New\n-beta\n+gamma\n"
+            }
+        },
+        {
+            "id": "diff-only-empty-header-line-end-warning",
+            "out": {
+                "diff": " #Warning: Strings contain different line endings!\n-A\r\n+B\n"
+            }
+        },
+        {
+            "id": "diff-only-empty-header-no-trailing-newline",
+            "out": {
+                "diff": "-A\n+B\n"
+            }
+        },
+        {
+            "id": "diff-only-identical-empty-header",
+            "out": {
+                "diff": ""
+            }
+        },
+        {
+            "id": "diff-only-skips-unchanged-blank-lines",
+            "out": {
+                "diff": "-A\n+C\n"
+            }
+        },
+        {
+            "id": "diff-only-custom-header-no-newline-identical",
+            "out": {
+                "diff": "header\n"
+            }
+        },
+        {
+            "id": "diff-only-custom-header-with-newline-identical",
+            "out": {
+                "diff": "header\n"
+            }
+        },
+        {
+            "id": "diff-only-cr-ending-not-doubled",
+            "out": {
+                "diff": "-old\r+new\r"
+            }
+        }
+    ]
+}

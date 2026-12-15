@@ -1,0 +1,579 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "sebastian/diff": "9.0.1"
+        }
+    },
+    "group": "parser",
+    "cases": [
+        {
+            "id": "parser-empty-input",
+            "out": {
+                "diffs": []
+            }
+        },
+        {
+            "id": "parser-no-diff-headers",
+            "out": {
+                "diffs": []
+            }
+        },
+        {
+            "id": "parser-single-file-single-hunk",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/src/example.txt",
+                        "to": "b/src/example.txt",
+                        "chunks": [
+                            {
+                                "start": 20,
+                                "startRange": 4,
+                                "end": 20,
+                                "endRange": 5,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "line one"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "line two"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "line three"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "line four"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-single-file-multiple-chunks-with-timestamps",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "old.txt",
+                        "to": "new.txt",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 3,
+                                "end": 1,
+                                "endRange": 4,
+                                "lines": [
+                                    {
+                                        "type": 1,
+                                        "content": "first_added"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "keep_a"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "keep_a"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "keep_a"
+                                    }
+                                ]
+                            },
+                            {
+                                "start": 5,
+                                "startRange": 6,
+                                "end": 6,
+                                "endRange": 5,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "keep_b"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "mid_added"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "old_one"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "old_two"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "keep_c"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "keep_c"
+                                    }
+                                ]
+                            },
+                            {
+                                "start": 17,
+                                "startRange": 3,
+                                "end": 17,
+                                "endRange": 4,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "keep_d"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "tail_added"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "keep_d"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "keep_d"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-spaces-in-filenames",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/Dir One/File Two.txt",
+                        "to": "b/Dir One/File Two.txt",
+                        "chunks": [
+                            {
+                                "start": 10,
+                                "startRange": 3,
+                                "end": 10,
+                                "endRange": 4,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "alpha"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "beta"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "gamma"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "delta"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-quoted-spaces-with-timestamp",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/Dir One/File Two.txt",
+                        "to": "b/Dir One/File Two.txt",
+                        "chunks": [
+                            {
+                                "start": 10,
+                                "startRange": 3,
+                                "end": 10,
+                                "endRange": 4,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "alpha"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "beta"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "gamma"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "delta"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-removed-lines",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/sample.txt",
+                        "to": "b/sample.txt",
+                        "chunks": [
+                            {
+                                "start": 49,
+                                "startRange": 9,
+                                "end": 49,
+                                "endRange": 8,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "A"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "B"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-multiple-files",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/first.txt",
+                        "to": "b/first.txt",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 3,
+                                "end": 1,
+                                "endRange": 2,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "A"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "B"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": ""
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "from": "a/second.txt",
+                        "to": "b/second.txt",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 2,
+                                "end": 1,
+                                "endRange": 3,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "A"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "B"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-header-like-content-lines",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/migration.sql",
+                        "to": "b/migration.sql",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 5,
+                                "end": 1,
+                                "endRange": 6,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "-- header comment"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "-- a comment added by this change"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "-- b comment added by this change"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "++ a stray marker removed"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "-- a/foo gone"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "++ b/foo added"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "-- x removed"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "++ y added"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "SELECT 1;"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-short-chunk-then-next-file",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/first.txt",
+                        "to": "b/first.txt",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 3,
+                                "end": 1,
+                                "endRange": 3,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "shared"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "removed"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "added"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "from": "a/second.txt",
+                        "to": "b/second.txt",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 1,
+                                "end": 1,
+                                "endRange": 1,
+                                "lines": [
+                                    {
+                                        "type": 2,
+                                        "content": "old"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "new"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-zero-and-omitted-ranges",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/ranges.txt",
+                        "to": "b/ranges.txt",
+                        "chunks": [
+                            {
+                                "start": 49,
+                                "startRange": 0,
+                                "end": 49,
+                                "endRange": 0,
+                                "lines": []
+                            },
+                            {
+                                "start": 50,
+                                "startRange": 1,
+                                "end": 50,
+                                "endRange": 1,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "A"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "B"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-no-newline-at-eof-marker",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "input.txt",
+                        "to": "output.txt",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 1,
+                                "end": 1,
+                                "endRange": 1,
+                                "lines": [
+                                    {
+                                        "type": 2,
+                                        "content": "alpha"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "\\ No newline at end of file"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "beta"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "\\ No newline at end of file"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-crlf-and-cr-line-endings",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/crlf.txt",
+                        "to": "b/crlf.txt",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 2,
+                                "end": 1,
+                                "endRange": 2,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "keep"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "old"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "new"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-trailing-header-without-chunks",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/first.txt",
+                        "to": "b/first.txt",
+                        "chunks": []
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-empty-context-line",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/blank.txt",
+                        "to": "b/blank.txt",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 3,
+                                "end": 1,
+                                "endRange": 3,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "top"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": ""
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "old"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "new"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

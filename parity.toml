@@ -5,37 +5,363 @@ schema = 1
 [upstream]
 package = "sebastian/diff"
 version = "9.0.1"
-commit = "a2df6626c1baf31d5a88674882a3072f151b5a26"     # the full commit SHA of that release
+commit = "a2df6626c1baf31d5a88674882a3072f151b5a26"
 license = "BSD-3-Clause"
 url = "https://github.com/sebastianbergmann/diff"
 
-[environment]
-# The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
-
-[environment.packages]
-"sebastian/diff" = "9.0.1"
-
-[regenerate]
-setup = "install-php-extensions @composer >/dev/null"
-command = "conformance/generate.sh"
-outputs = ["conformance/fixtures"]
-
 [fixtures]
-count = 0
-source = "self"
+# The fixtures come from their owner, the Rust port of sebastian/diff.
+# `scripts/kit parity sync` copies them into `path`; ability ids are shared.
+count = 90
+source = "github.com/bowerbird-si/laravel-rust-diff@4a4dddef949f7bc68e9581166b03817e286cb937:conformance"
+path = "testdata/conformance"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-15
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# --- Myers diff engine ---
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of sebastian/diff"
-status = "planned"
+id = "myers.calculate"
+upstream = "MyersDiff::calculate() linear-space O((N+M)D) Myers diff with REMOVED-before-ADDED normalization"
+status = "covered"
 core = true
+tests = [
+  "conformance_test.go::TestConformanceMyers",
+  "diff_test.go::TestMyersDiff",
+  "testdata/conformance/cases/myers.json#myers-both-empty",
+  "testdata/conformance/cases/myers.json#myers-completely-distinct",
+  "testdata/conformance/cases/myers.json#myers-strict-string-comparison",
+  "testdata/conformance/cases/myers.json#myers-reversed-eight",
+  "testdata/conformance/cases/myers.json#myers-interleaved-normalization",
+]
+
+# --- Differ ---
+
+[[ability]]
+id = "differ.diff_strings"
+upstream = "Differ::diff(string, string) splits lines and renders via DiffOutputBuilderInterface"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceStrictUnified",
+  "conformance_test.go::TestConformanceDiffOnly",
+  "testdata/conformance/cases/strict_unified.json#strict-sample-six-lines",
+  "testdata/conformance/cases/diff_only.json#diff-only-default-header",
+]
+
+[[ability]]
+id = "differ.diff_arrays"
+upstream = "Differ::diff(array, array) and Differ::diffToArray(array, array) diff token slices without splitting"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceDiffer",
+  "conformance_test.go::TestConformanceStrictUnified",
+  "testdata/conformance/cases/differ.json#differ-array-basic",
+  "testdata/conformance/cases/differ.json#differ-array-line-ending-warning",
+  "testdata/conformance/cases/strict_unified.json#strict-array-diff",
+]
+
+[[ability]]
+id = "differ.diff_to_array"
+upstream = "Differ::diffToArray() returns raw [token, type] edit script entries with prefix/suffix trimming"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceDiffer",
+  "testdata/conformance/cases/differ.json#differ-single-char-change",
+  "testdata/conformance/cases/differ.json#differ-both-empty-strings",
+  "testdata/conformance/cases/differ.json#differ-identical-multiline",
+  "testdata/conformance/cases/differ.json#differ-utf8-multibyte",
+]
+
+[[ability]]
+id = "differ.split_lines"
+upstream = "Differ::splitStringByLines() splits on LF preserving LF/CRLF and embedded CR semantics"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceDiffer",
+  "diff_test.go::TestSplitStringByLines",
+  "testdata/conformance/cases/differ.json#differ-split-lf-only",
+  "testdata/conformance/cases/differ.json#differ-split-mixed-endings-in-one-input",
+  "testdata/conformance/cases/differ.json#differ-split-leading-newline-no-trailing",
+  "testdata/conformance/cases/differ.json#differ-split-embedded-cr-before-lf",
+  "testdata/conformance/cases/differ.json#differ-split-embedded-cr-no-lf",
+]
+
+[[ability]]
+id = "differ.line_ending_warning"
+upstream = "Differ::detectUnmatchedLineEndings() prepends DIFF_LINE_END_WARNING when both sides have different line break sets"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceDiffer",
+  "testdata/conformance/cases/differ.json#differ-line-ending-warning-crlf-vs-lf",
+  "testdata/conformance/cases/differ.json#differ-line-ending-warning-cr-vs-lf",
+  "testdata/conformance/cases/differ.json#differ-line-ending-warning-suppressed-single-line-no-break",
+  "testdata/conformance/cases/differ.json#differ-line-ending-warning-same-mixed-set-no-warning",
+  "testdata/conformance/cases/differ.json#differ-line-ending-warning-subset-triggers-warning",
+]
+
+[[ability]]
+id = "differ.associative_array_keys"
+upstream = "Differ::getArrayDiffParted() trims associative PHP arrays by matching both key and value on the prefix"
+status = "diverged"
+core = false
+reason = "Go slices ([]string) are positionally indexed rather than PHP hybrid int/string maps; Differ.DiffLines and Differ.DiffLinesToArray perform positional prefix and suffix trimming on string slices."
+tests = [
+  "conformance_test.go::TestConformanceDiffer",
+  "testdata/conformance/cases/differ.json#differ-array-basic",
+]
+
+# --- Output builders ---
+
+[[ability]]
+id = "output.builder_interface"
+upstream = "DiffOutputBuilderInterface::getDiff() allows custom output builders to be passed to Differ"
+status = "covered"
+core = true
+tests = [
+  "diff_test.go::TestCustomOutputBuilder",
+]
+
+[[ability]]
+id = "output.strict_unified.default"
+upstream = "StrictUnifiedDiffOutputBuilder default unified diff output with file headers, hunks, and empty output when identical"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceStrictUnified",
+  "testdata/conformance/cases/strict_unified.json#strict-basic-no-newline",
+  "testdata/conformance/cases/strict_unified.json#strict-identical-returns-empty",
+  "testdata/conformance/cases/strict_unified.json#strict-empty-to-lines",
+  "testdata/conformance/cases/strict_unified.json#strict-lines-to-empty",
+  "testdata/conformance/cases/strict_unified.json#strict-multiple-hunks-blank-lines",
+  "testdata/conformance/cases/strict_unified.json#strict-empty-entries",
+]
+
+[[ability]]
+id = "output.strict_unified.file_dates"
+upstream = "StrictUnifiedDiffOutputBuilder fromFileDate and toFileDate tab-separated header timestamps"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceStrictUnified",
+  "testdata/conformance/cases/strict_unified.json#strict-file-dates-no-collapse",
+]
+
+[[ability]]
+id = "output.strict_unified.custom_header"
+upstream = "StrictUnifiedDiffOutputBuilder custom header option (precedence, newline normalization, empty header)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceStrictUnified",
+  "testdata/conformance/cases/strict_unified.json#strict-custom-header",
+  "testdata/conformance/cases/strict_unified.json#strict-custom-header-precedence",
+  "testdata/conformance/cases/strict_unified.json#strict-custom-header-no-trailing-newline",
+  "testdata/conformance/cases/strict_unified.json#strict-empty-header",
+]
+
+[[ability]]
+id = "output.strict_unified.context_and_threshold"
+upstream = "StrictUnifiedDiffOutputBuilder contextLines and commonLineThreshold hunk splitting"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceStrictUnified",
+  "testdata/conformance/cases/strict_unified.json#strict-context-zero",
+  "testdata/conformance/cases/strict_unified.json#strict-context-one",
+  "testdata/conformance/cases/strict_unified.json#strict-context-large",
+  "testdata/conformance/cases/strict_unified.json#strict-threshold-two-context-one",
+  "testdata/conformance/cases/strict_unified.json#strict-threshold-one-context-zero",
+  "testdata/conformance/cases/strict_unified.json#strict-eof-context-cutoff-without-warning",
+  "testdata/conformance/cases/strict_unified.json#strict-eof-context-cutoff-with-warning",
+]
+
+[[ability]]
+id = "output.strict_unified.collapse_ranges"
+upstream = "StrictUnifiedDiffOutputBuilder collapseRanges option omitting ,1 on single-line ranges"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceStrictUnified",
+  "testdata/conformance/cases/strict_unified.json#strict-file-dates-no-collapse",
+  "testdata/conformance/cases/strict_unified.json#strict-collapse-ranges-true",
+]
+
+[[ability]]
+id = "output.strict_unified.add_line_numbers"
+upstream = "StrictUnifiedDiffOutputBuilder addLineNumbers option toggling @@ -from,range +to,range @@ vs @@ @@"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceStrictUnified",
+  "testdata/conformance/cases/strict_unified.json#strict-no-line-numbers",
+]
+
+[[ability]]
+id = "output.strict_unified.eof_newline_warning"
+upstream = "StrictUnifiedDiffOutputBuilder emitNoLineEndEofWarning option controlling No newline at end of file markers"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceStrictUnified",
+  "testdata/conformance/cases/strict_unified.json#strict-from-missing-eof-newline",
+  "testdata/conformance/cases/strict_unified.json#strict-to-missing-eof-newline",
+  "testdata/conformance/cases/strict_unified.json#strict-lf-to-cr",
+  "testdata/conformance/cases/strict_unified.json#strict-cr-to-lf",
+  "testdata/conformance/cases/strict_unified.json#strict-suppress-eof-warning",
+]
+
+[[ability]]
+id = "output.strict_unified.line_end_warning"
+upstream = "StrictUnifiedDiffOutputBuilder emitDiffLineEndWarning option (suppressed by default, rendered when true)"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceStrictUnified",
+  "testdata/conformance/cases/strict_unified.json#strict-emit-line-end-warning-enabled",
+  "testdata/conformance/cases/strict_unified.json#strict-emit-line-end-warning-mixed-crlf-cr",
+  "testdata/conformance/cases/strict_unified.json#strict-emit-line-end-warning-suppressed-default",
+]
+
+[[ability]]
+id = "output.strict_unified.validation"
+upstream = "StrictUnifiedDiffOutputBuilder validates options and throws ConfigurationException on invalid configuration"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceStrictUnified",
+  "testdata/conformance/cases/strict_unified.json#strict-config-missing-from-file",
+  "testdata/conformance/cases/strict_unified.json#strict-config-missing-to-file",
+  "testdata/conformance/cases/strict_unified.json#strict-config-zero-threshold",
+  "testdata/conformance/cases/strict_unified.json#strict-config-negative-threshold",
+  "testdata/conformance/cases/strict_unified.json#strict-config-negative-context",
+]
+
+[[ability]]
+id = "output.strict_unified.reuse"
+upstream = "StrictUnifiedDiffOutputBuilder can be reused across multiple Differ::diff() calls without leaking state"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceStrictUnified",
+  "testdata/conformance/cases/strict_unified.json#strict-reuse-builder",
+]
+
+[[ability]]
+id = "output.diff_only"
+upstream = "DiffOnlyOutputBuilder emits optional header, changed +/- lines, and line-ending warnings"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceDiffOnly",
+  "testdata/conformance/cases/diff_only.json#diff-only-default-header",
+  "testdata/conformance/cases/diff_only.json#diff-only-empty-header-line-end-warning",
+  "testdata/conformance/cases/diff_only.json#diff-only-empty-header-no-trailing-newline",
+  "testdata/conformance/cases/diff_only.json#diff-only-identical-empty-header",
+  "testdata/conformance/cases/diff_only.json#diff-only-skips-unchanged-blank-lines",
+  "testdata/conformance/cases/diff_only.json#diff-only-custom-header-no-newline-identical",
+  "testdata/conformance/cases/diff_only.json#diff-only-custom-header-with-newline-identical",
+  "testdata/conformance/cases/diff_only.json#diff-only-cr-ending-not-doubled",
+]
+
+# --- Unified diff parser and models ---
+
+[[ability]]
+id = "parser.single_file"
+upstream = "Parser::parse() parses single-file unified diffs including git metadata, timestamps, and quoted filenames"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceParser",
+  "testdata/conformance/cases/parser.json#parser-empty-input",
+  "testdata/conformance/cases/parser.json#parser-no-diff-headers",
+  "testdata/conformance/cases/parser.json#parser-single-file-single-hunk",
+  "testdata/conformance/cases/parser.json#parser-single-file-multiple-chunks-with-timestamps",
+  "testdata/conformance/cases/parser.json#parser-spaces-in-filenames",
+  "testdata/conformance/cases/parser.json#parser-quoted-spaces-with-timestamp",
+  "testdata/conformance/cases/parser.json#parser-removed-lines",
+]
+
+[[ability]]
+id = "parser.multi_file"
+upstream = "Parser::parse() parses multi-file unified diffs and recovers after hunks with fewer lines than announced"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceParser",
+  "testdata/conformance/cases/parser.json#parser-multiple-files",
+  "testdata/conformance/cases/parser.json#parser-short-chunk-then-next-file",
+  "testdata/conformance/cases/parser.json#parser-trailing-header-without-chunks",
+]
+
+[[ability]]
+id = "parser.chunk_ranges"
+upstream = "Parser::parse() parses @@ -start[,startRange] +end[,endRange] @@ headers with default range 1 and zero ranges"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceParser",
+  "parser_test.go::TestParser",
+  "testdata/conformance/cases/parser.json#parser-zero-and-omitted-ranges",
+]
+
+[[ability]]
+id = "parser.header_like_content"
+upstream = "Parser::parse() tracks remaining hunk lines so header-like content lines are not mistaken for file headers"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceParser",
+  "testdata/conformance/cases/parser.json#parser-header-like-content-lines",
+  "testdata/conformance/cases/parser.json#parser-no-newline-at-eof-marker",
+  "testdata/conformance/cases/parser.json#parser-empty-context-line",
+]
+
+[[ability]]
+id = "parser.line_endings"
+upstream = "Parser::parse() handles LF, CRLF, and CR line breaks in unified diff input"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceParser",
+  "testdata/conformance/cases/parser.json#parser-crlf-and-cr-line-endings",
+]
+
+[[ability]]
+id = "model.diff"
+upstream = "Diff value object (from, to, chunks, setChunks, iteration over chunks)"
+status = "covered"
+core = true
+tests = [
+  "parser_test.go::TestModelTypes",
+  "conformance_test.go::TestConformanceParser",
+  "testdata/conformance/cases/parser.json#parser-single-file-single-hunk",
+]
+
+[[ability]]
+id = "model.chunk"
+upstream = "Chunk value object (start, startRange, end, endRange, lines, setLines, iteration over lines)"
+status = "covered"
+core = true
+tests = [
+  "parser_test.go::TestModelTypes",
+  "conformance_test.go::TestConformanceParser",
+  "testdata/conformance/cases/parser.json#parser-single-file-multiple-chunks-with-timestamps",
+]
+
+[[ability]]
+id = "model.line"
+upstream = "Line value object (content, type, isAdded, isRemoved, isUnchanged)"
+status = "covered"
+core = true
+tests = [
+  "parser_test.go::TestModelTypes",
+  "conformance_test.go::TestConformanceParser",
+  "testdata/conformance/cases/parser.json#parser-removed-lines",
+]

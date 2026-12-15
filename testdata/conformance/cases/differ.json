@@ -1,0 +1,101 @@
+{
+  "group": "differ",
+  "cases": [
+    {
+      "id": "differ-single-char-change",
+      "op": "diff_to_array",
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "id": "differ-both-empty-strings",
+      "op": "diff_to_array",
+      "from": "",
+      "to": ""
+    },
+    {
+      "id": "differ-identical-multiline",
+      "op": "diff_to_array",
+      "from": "one\ntwo\nthree\n",
+      "to": "one\ntwo\nthree\n"
+    },
+    {
+      "id": "differ-split-lf-only",
+      "op": "diff_to_array",
+      "from": "A\nB\n\nC\n",
+      "to": "A\nX\n\nC\n"
+    },
+    {
+      "id": "differ-split-mixed-endings-in-one-input",
+      "op": "diff_to_array",
+      "from": "A\r\nB\n\nC\r",
+      "to": "A\r\nB\n\nD\r"
+    },
+    {
+      "id": "differ-split-leading-newline-no-trailing",
+      "op": "diff_to_array",
+      "from": "\nA\r\nB\n\nC",
+      "to": "\nA\r\nX\n\nC"
+    },
+    {
+      "id": "differ-split-embedded-cr-before-lf",
+      "op": "diff_to_array",
+      "from": "A\nB\n",
+      "to": "A\rB\n"
+    },
+    {
+      "id": "differ-split-embedded-cr-no-lf",
+      "op": "diff_to_array",
+      "from": "A\rB",
+      "to": "A\rC"
+    },
+    {
+      "id": "differ-line-ending-warning-crlf-vs-lf",
+      "op": "diff_to_array",
+      "from": "header\r\n",
+      "to": "header\n"
+    },
+    {
+      "id": "differ-line-ending-warning-cr-vs-lf",
+      "op": "diff_to_array",
+      "from": "line1\r",
+      "to": "line1\n"
+    },
+    {
+      "id": "differ-line-ending-warning-suppressed-single-line-no-break",
+      "op": "diff_to_array",
+      "from": "line1",
+      "to": "line1\n"
+    },
+    {
+      "id": "differ-line-ending-warning-same-mixed-set-no-warning",
+      "op": "diff_to_array",
+      "from": "a\r\nb\n",
+      "to": "a\r\nc\n"
+    },
+    {
+      "id": "differ-line-ending-warning-subset-triggers-warning",
+      "op": "diff_to_array",
+      "from": "a\r\nb\n",
+      "to": "a\nb\n"
+    },
+    {
+      "id": "differ-array-basic",
+      "op": "diff_to_array",
+      "from": ["one", "two", "three"],
+      "to": ["one", "four", "three"]
+    },
+    {
+      "id": "differ-array-line-ending-warning",
+      "op": "diff_to_array",
+      "from": ["line\r\n"],
+      "to": ["line\n"]
+    },
+    {
+      "id": "differ-utf8-multibyte",
+      "op": "diff_to_array",
+      "from": "café\nnaïve\n日本語\n",
+      "to": "café\nrésumé\n日本語\n"
+    }
+  ]
+}
