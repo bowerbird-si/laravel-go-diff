@@ -24,9 +24,13 @@ listed = false                  # true once the package's listing on oss.bowerbi
 scorecard_badge = false         # true once an OpenSSF Scorecard report is published
 # twin = "goblade"       # optional, for Rust and Go packages with different names
 
-# [[readme.related]]
-# package = "oxblade-icons"
-# why = "Icon components for oxblade templates"
+[[readme.related]]
+package = "laravel-go-htmldiff"
+why = "Visual HTML diff generator"
+
+[[readme.related]]
+package = "laravel-go-json-diff"
+why = "JSON diff, RFC 6902 patch, and RFC 7396 merge patch"
 
 [ci]
 services = []                   # postgres, redis, mysql: started by `kit ci` in CI

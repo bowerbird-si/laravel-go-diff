@@ -23,13 +23,28 @@ package diff_test
 import (
 	"fmt"
 
-	"github.com/bowerbird-si/laravel-go-diff"
+	diff "github.com/bowerbird-si/laravel-go-diff"
 )
 
 // The quick start: the README shows this example, and CI runs it.
 func Example() {
-	fmt.Println(diff.Version != "")
-	// Output: true
+	builder, err := diff.NewStrictUnifiedDiffOutputBuilder(
+		diff.WithFromFile("Original"),
+		diff.WithToFile("New"),
+	)
+	if err != nil {
+		panic(err)
+	}
+
+	differ := diff.NewDiffer(builder)
+	fmt.Print(differ.Diff("foo\nbar\n", "foo\nbaz\n"))
+	// Output:
+	// --- Original
+	// +++ New
+	// @@ -1,2 +1,2 @@
+	//  foo
+	// -bar
+	// +baz
 }
 ```
 
@@ -66,10 +81,15 @@ See the [guide](https://github.com/bowerbird-si/laravel-go-diff/blob/main/docs/i
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-2 tests · 0 PHP fixtures (counted by `kit readme`)
+13 tests · 0 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
+## Related packages
+
+- [`laravel-rust-diff`](https://github.com/bowerbird-si/laravel-rust-diff): the Rust version of this package.
+- [`laravel-go-htmldiff`](https://github.com/bowerbird-si/laravel-go-htmldiff): visual HTML diff generator.
+- [`laravel-go-json-diff`](https://github.com/bowerbird-si/laravel-go-json-diff): JSON diff, RFC 6902 patch, and RFC 7396 merge patch.
 <!-- /kit:related -->
 
 ## Contributing
