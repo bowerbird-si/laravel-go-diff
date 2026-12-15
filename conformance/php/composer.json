@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-go-diff-conformance",
+    "description": "The PHP oracle for laravel-go-diff's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "sebastian/diff": "9.0.1"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
