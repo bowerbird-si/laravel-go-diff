@@ -250,6 +250,18 @@
                 "error": true,
                 "message": "Option \"contextLines\" must be an int >= 0, got \"integer#-1\"."
             }
+        },
+        {
+            "id": "strict-default-threshold-keeps-one-hunk",
+            "out": {
+                "diff": "--- input.txt\n+++ output.txt\n@@ -1,7 +1,7 @@\n-a\n+A\n 1\n 2\n 3\n 4\n 5\n-b\n+B\n"
+            }
+        },
+        {
+            "id": "strict-default-threshold-splits-hunks",
+            "out": {
+                "diff": "--- input.txt\n+++ output.txt\n@@ -1,4 +1,4 @@\n-a\n+A\n 1\n 2\n 3\n@@ -5,4 +5,4 @@\n 4\n 5\n 6\n-b\n+B\n"
+            }
         }
     ]
 }

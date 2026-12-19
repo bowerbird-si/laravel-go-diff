@@ -72,6 +72,18 @@
       "op": "myers_calculate",
       "from": ["h1", "h2", "old1", "mid", "old2", "t1", "t2"],
       "to": ["h1", "h2", "new1", "new2", "mid", "t1", "t2"]
+    },
+    {
+      "id": "myers-forward-tie-break",
+      "op": "myers_calculate",
+      "from": ["b", "c", "a"],
+      "to": ["a", "b"]
+    },
+    {
+      "id": "myers-backward-tie-break",
+      "op": "myers_calculate",
+      "from": ["a", "c", "a", "b"],
+      "to": ["b", "c"]
     }
   ]
 }

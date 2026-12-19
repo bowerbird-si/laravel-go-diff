@@ -3,9 +3,12 @@ package diff_test
 import (
 	"encoding/json"
 	"errors"
+	"math"
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
+	"strings"
 	"testing"
 
 	diff "github.com/bowerbird-si/laravel-go-diff"
@@ -312,10 +315,10 @@ func TestConformanceParser(t *testing.T) {
 		Content string `json:"content"`
 	}
 	type chunkJSON struct {
-		Start      int        `json:"start"`
-		StartRange int        `json:"startRange"`
-		End        int        `json:"end"`
-		EndRange   int        `json:"endRange"`
+		Start      satInt     `json:"start"`
+		StartRange satInt     `json:"startRange"`
+		End        satInt     `json:"end"`
+		EndRange   satInt     `json:"endRange"`
 		Lines      []lineJSON `json:"lines"`
 	}
 	type diffJSON struct {
@@ -355,8 +358,8 @@ func TestConformanceParser(t *testing.T) {
 				}
 				for ci, wantChunk := range wantDiff.Chunks {
 					gc := gotChunks[ci]
-					if gc.Start() != wantChunk.Start || gc.StartRange() != wantChunk.StartRange ||
-						gc.End() != wantChunk.End || gc.EndRange() != wantChunk.EndRange {
+					if satInt(gc.Start()) != wantChunk.Start || satInt(gc.StartRange()) != wantChunk.StartRange ||
+						satInt(gc.End()) != wantChunk.End || satInt(gc.EndRange()) != wantChunk.EndRange {
 						t.Fatalf("case %s diff[%d] chunk[%d]: bounds (%d,%d,%d,%d), want (%d,%d,%d,%d)",
 							tc.ID, di, ci,
 							gc.Start(), gc.StartRange(), gc.End(), gc.EndRange(),
@@ -378,6 +381,25 @@ func TestConformanceParser(t *testing.T) {
 			}
 		})
 	}
+}
+
+// satInt is a JSON number that saturates at the platform's largest int. The fixtures come from
+// 64-bit PHP, and a line number above that range reads as the largest int of the platform that
+// parses it, in PHP and in this package.
+type satInt int
+
+func (s *satInt) UnmarshalJSON(data []byte) error {
+	v, err := strconv.ParseUint(strings.Trim(string(data), `"`), 10, 64)
+	if err != nil {
+		return err
+	}
+
+	if v > uint64(math.MaxInt) {
+		v = uint64(math.MaxInt)
+	}
+
+	*s = satInt(int(v))
+	return nil
 }
 
 func runDiffToArray(t *testing.T, differ *diff.Differ, id string, fromRaw, toRaw json.RawMessage) []diff.Entry {

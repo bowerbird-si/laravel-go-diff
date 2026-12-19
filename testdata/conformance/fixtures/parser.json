@@ -574,6 +574,261 @@
                     }
                 ]
             }
+        },
+        {
+            "id": "parser-chunk-header-other-whitespace",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/notes.txt",
+                        "to": "b/notes.txt",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 1,
+                                "end": 1,
+                                "endRange": 1,
+                                "lines": [
+                                    {
+                                        "type": 2,
+                                        "content": "old"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "new"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-header-whitespace-before-quote",
+            "out": {
+                "diffs": [
+                    {
+                        "from": " ",
+                        "to": "b/notes.txt",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 1,
+                                "end": 1,
+                                "endRange": 1,
+                                "lines": [
+                                    {
+                                        "type": 2,
+                                        "content": "old"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "new"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-line-numbers-above-php-int-max",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/notes.txt",
+                        "to": "b/notes.txt",
+                        "chunks": [
+                            {
+                                "start": 9223372036854775807,
+                                "startRange": 12,
+                                "end": 9223372036854775807,
+                                "endRange": 7,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "context"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-index-line-without-hex-digits",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/f",
+                        "to": "b/f",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 3,
+                                "end": 1,
+                                "endRange": 3,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "a"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "index zzz"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "b"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "c"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-stray-file-header-line-is-metadata",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/f",
+                        "to": "b/f",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 1,
+                                "end": 1,
+                                "endRange": 1,
+                                "lines": [
+                                    {
+                                        "type": 3,
+                                        "content": "a"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "b"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "-- stray"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "c"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-eof-marker-keeps-from-count",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/f",
+                        "to": "b/f",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 2,
+                                "end": 1,
+                                "endRange": 0,
+                                "lines": [
+                                    {
+                                        "type": 2,
+                                        "content": "a"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "\\ No newline at end of file"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "-- c/f"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "++ d/f"
+                                    }
+                                ]
+                            },
+                            {
+                                "start": 1,
+                                "startRange": 1,
+                                "end": 1,
+                                "endRange": 1,
+                                "lines": [
+                                    {
+                                        "type": 1,
+                                        "content": "z"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parser-eof-marker-keeps-to-count",
+            "out": {
+                "diffs": [
+                    {
+                        "from": "a/f",
+                        "to": "b/f",
+                        "chunks": [
+                            {
+                                "start": 1,
+                                "startRange": 1,
+                                "end": 1,
+                                "endRange": 1,
+                                "lines": [
+                                    {
+                                        "type": 2,
+                                        "content": "a"
+                                    },
+                                    {
+                                        "type": 3,
+                                        "content": "\\ No newline at end of file"
+                                    },
+                                    {
+                                        "type": 2,
+                                        "content": "-- c/f"
+                                    },
+                                    {
+                                        "type": 1,
+                                        "content": "++ d/f"
+                                    }
+                                ]
+                            },
+                            {
+                                "start": 1,
+                                "startRange": 1,
+                                "end": 1,
+                                "endRange": 1,
+                                "lines": [
+                                    {
+                                        "type": 1,
+                                        "content": "z"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
         }
     ]
 }

@@ -312,6 +312,20 @@
       "id": "strict-config-negative-context",
       "op": "strict_unified_config_error",
       "options": {"fromFile": "input.txt", "toFile": "output.txt", "contextLines": -1}
+    },
+    {
+      "id": "strict-default-threshold-keeps-one-hunk",
+      "op": "strict_unified",
+      "from": "a\n1\n2\n3\n4\n5\nb\n",
+      "to": "A\n1\n2\n3\n4\n5\nB\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
+    },
+    {
+      "id": "strict-default-threshold-splits-hunks",
+      "op": "strict_unified",
+      "from": "a\n1\n2\n3\n4\n5\n6\nb\n",
+      "to": "A\n1\n2\n3\n4\n5\n6\nB\n",
+      "options": {"fromFile": "input.txt", "toFile": "output.txt"}
     }
   ]
 }

@@ -75,6 +75,41 @@
       "id": "parser-empty-context-line",
       "op": "parser_parse",
       "input": "--- a/blank.txt\n+++ b/blank.txt\n@@ -1,3 +1,3 @@\n top\n\n-old\n+new\n"
+    },
+    {
+      "id": "parser-chunk-header-other-whitespace",
+      "op": "parser_parse",
+      "input": "--- a/notes.txt\n+++ b/notes.txt\n@@ -1 \u000b+1 \f@@\n-old\n+new\n"
+    },
+    {
+      "id": "parser-header-whitespace-before-quote",
+      "op": "parser_parse",
+      "input": "---  \"\"\n+++ b/notes.txt\n@@ -1 +1 @@\n-old\n+new\n"
+    },
+    {
+      "id": "parser-line-numbers-above-php-int-max",
+      "op": "parser_parse",
+      "input": "--- a/notes.txt\n+++ b/notes.txt\n@@ -99999999999999999999,0000000000000000000012 +18446744073709551615,7 @@\n context\n"
+    },
+    {
+      "id": "parser-index-line-without-hex-digits",
+      "op": "parser_parse",
+      "input": "--- a/f\n+++ b/f\n@@ -1,3 +1,3 @@\n a\nindex zzz\n b\nindex 123\n c\n"
+    },
+    {
+      "id": "parser-stray-file-header-line-is-metadata",
+      "op": "parser_parse",
+      "input": "--- a/f\n+++ b/f\n@@ -1 +1 @@\n a\n--- a/stray\n b\n--- stray\n c\n"
+    },
+    {
+      "id": "parser-eof-marker-keeps-from-count",
+      "op": "parser_parse",
+      "input": "--- a/f\n+++ b/f\n@@ -1,2 +1,0 @@\n-a\n\\ No newline at end of file\n--- c/f\n+++ d/f\n@@ -1 +1 @@\n+z\n"
+    },
+    {
+      "id": "parser-eof-marker-keeps-to-count",
+      "op": "parser_parse",
+      "input": "--- a/f\n+++ b/f\n@@ -1,1 +1,1 @@\n-a\n\\ No newline at end of file\n--- c/f\n+++ d/f\n@@ -1 +1 @@\n+z\n"
     }
   ]
 }

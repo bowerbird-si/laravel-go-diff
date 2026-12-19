@@ -12,13 +12,13 @@ url = "https://github.com/sebastianbergmann/diff"
 [fixtures]
 # The fixtures come from their owner, the Rust port of sebastian/diff.
 # `scripts/kit parity sync` copies them into `path`; ability ids are shared.
-count = 90
-source = "github.com/bowerbird-si/laravel-rust-diff@4a4dddef949f7bc68e9581166b03817e286cb937:conformance"
+count = 101
+source = "github.com/bowerbird-si/laravel-rust-diff@ad39495458383e71c3ad00eeb5e50513496f53bb:conformance"
 path = "testdata/conformance"
 
 [parity]
 level = "full"
-verified = 2026-12-15
+verified = 2026-12-19
 
 # --- Myers diff engine ---
 
@@ -35,6 +35,8 @@ tests = [
   "testdata/conformance/cases/myers.json#myers-strict-string-comparison",
   "testdata/conformance/cases/myers.json#myers-reversed-eight",
   "testdata/conformance/cases/myers.json#myers-interleaved-normalization",
+  "testdata/conformance/cases/myers.json#myers-forward-tie-break",
+  "testdata/conformance/cases/myers.json#myers-backward-tie-break",
 ]
 
 # --- Differ ---
@@ -141,6 +143,8 @@ tests = [
   "testdata/conformance/cases/strict_unified.json#strict-lines-to-empty",
   "testdata/conformance/cases/strict_unified.json#strict-multiple-hunks-blank-lines",
   "testdata/conformance/cases/strict_unified.json#strict-empty-entries",
+  "testdata/conformance/cases/strict_unified.json#strict-default-threshold-keeps-one-hunk",
+  "testdata/conformance/cases/strict_unified.json#strict-default-threshold-splits-hunks",
 ]
 
 [[ability]]
@@ -180,6 +184,7 @@ tests = [
   "testdata/conformance/cases/strict_unified.json#strict-threshold-one-context-zero",
   "testdata/conformance/cases/strict_unified.json#strict-eof-context-cutoff-without-warning",
   "testdata/conformance/cases/strict_unified.json#strict-eof-context-cutoff-with-warning",
+  "testdata/conformance/cases/strict_unified.json#strict-default-threshold-splits-hunks",
 ]
 
 [[ability]]
@@ -285,6 +290,8 @@ tests = [
   "testdata/conformance/cases/parser.json#parser-single-file-multiple-chunks-with-timestamps",
   "testdata/conformance/cases/parser.json#parser-spaces-in-filenames",
   "testdata/conformance/cases/parser.json#parser-quoted-spaces-with-timestamp",
+  "testdata/conformance/cases/parser.json#parser-header-whitespace-before-quote",
+  "testdata/conformance/cases/parser.json#parser-index-line-without-hex-digits",
   "testdata/conformance/cases/parser.json#parser-removed-lines",
 ]
 
@@ -309,6 +316,7 @@ tests = [
   "conformance_test.go::TestConformanceParser",
   "parser_test.go::TestParser",
   "testdata/conformance/cases/parser.json#parser-zero-and-omitted-ranges",
+  "testdata/conformance/cases/parser.json#parser-line-numbers-above-php-int-max",
 ]
 
 [[ability]]
@@ -321,6 +329,10 @@ tests = [
   "testdata/conformance/cases/parser.json#parser-header-like-content-lines",
   "testdata/conformance/cases/parser.json#parser-no-newline-at-eof-marker",
   "testdata/conformance/cases/parser.json#parser-empty-context-line",
+  "testdata/conformance/cases/parser.json#parser-chunk-header-other-whitespace",
+  "testdata/conformance/cases/parser.json#parser-stray-file-header-line-is-metadata",
+  "testdata/conformance/cases/parser.json#parser-eof-marker-keeps-from-count",
+  "testdata/conformance/cases/parser.json#parser-eof-marker-keeps-to-count",
 ]
 
 [[ability]]

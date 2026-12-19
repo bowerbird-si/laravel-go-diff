@@ -1,7 +1,7 @@
 # laravel-go-diff
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-diff/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-diff/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://oss.bowerbird.si/go-diff/) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%2090%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT AND BSD-3-Clause](https://img.shields.io/badge/licence-MIT%20AND%20BSD--3--Clause-blue?style=flat)](#status-and-licence)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-diff/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-diff/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://oss.bowerbird.si/go-diff/) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20101%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT AND BSD-3-Clause](https://img.shields.io/badge/licence-MIT%20AND%20BSD--3--Clause-blue?style=flat)](#status-and-licence)
 <!-- /kit:badges -->
 
 Go port of [`sebastian/diff`](https://github.com/sebastianbergmann/diff): Myers line diff engine, configurable unified diff output builders, and structured unified diff parser.
@@ -57,7 +57,7 @@ Follows [sebastian/diff](https://github.com/sebastianbergmann/diff) 9.0.1 (commi
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| full | 27 | 26 | 1 | 0 | 90 | 2026-12-15 |
+| full | 28 | 26 | 2 | 0 | 101 | 2026-12-19 |
 
 Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/laravel-go-diff/blob/main/parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
@@ -82,7 +82,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-go-diff/blob/main/docs/i
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-30 tests · 90 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
+31 tests · 101 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
