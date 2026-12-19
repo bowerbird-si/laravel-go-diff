@@ -40,5 +40,6 @@ If a hunk ends early (fewer lines than announced) and a non-diff line such as `d
 
 - Quoted filenames containing spaces (`--- "a/Dir One/File Two.txt"  2026-01-15 ...`) are unquoted to `a/Dir One/File Two.txt`.
 - Unquoted filenames with tab-separated timestamps (`--- old.txt\t2026-01-15 ...`) stop at the tab character.
+- The input is read as UTF-8 text. A file name ends at the first tab, quote, line break or NEL (U+0085); no other character ends or splits it. PHP's `Parser` matches bytes and cuts a name at the byte `0x85`, which also occurs inside characters such as `內`, and returns invalid UTF-8 there. `From()` and `To()` always hold valid UTF-8.
 - `Parser.Parse` accepts LF (`\n`), CRLF (`\r\n`), and CR (`\r`) line breaks.
 - `\ No newline at end of file` markers inside a hunk do not decrement hunk line counts and are parsed as `LineUnchanged` entries with their literal content, matching PHP's `Parser`.

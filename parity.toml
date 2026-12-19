@@ -334,6 +334,16 @@ tests = [
 ]
 
 [[ability]]
+id = "parser.file_name_text"
+upstream = "Parser::parse() file names from the --- and +++ headers, which PHP's byte-oriented patterns end at the byte 0x85"
+status = "diverged"
+core = false
+reason = "PHP matches bytes and cuts a file name at the byte 0x85, which is the NEL character and also occurs inside other characters such as 內 (U+5167); Diff::from() and Diff::to() then hold invalid UTF-8. The package reads text: the same header lines match, NEL ends a name, and every other character stays whole."
+tests = [
+  "parser_test.go::TestParserFileNamesAreText",
+]
+
+[[ability]]
 id = "model.diff"
 upstream = "Diff value object (from, to, chunks, setChunks, iteration over chunks)"
 status = "covered"

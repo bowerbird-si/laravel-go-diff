@@ -91,6 +91,7 @@ for _, fileDiff := range diffs {
 ## Deliberate differences
 
 - **Associative PHP array keys (`differ.associative_array_keys`):** PHP's `Differ::getArrayDiffParted()` accepts associative arrays with arbitrary integer or string keys and matches both key and value while trimming the common prefix. Go slices (`[]string`) are positionally indexed, so `Differ.DiffLines` and `Differ.DiffLinesToArray` trim matching prefixes and suffixes by slice index.
+- **File names with non-ASCII characters (`parser.file_name_text`):** PHP's `Parser` matches bytes and ends a `---` or `+++` file name at the byte `0x85`. That byte is the NEL character, and it also occurs inside other characters, such as `內` (U+5167). PHP cuts such a name inside the character, so `Diff::from()` and `Diff::to()` return invalid UTF-8. This package reads text: the same header lines match, NEL ends a name, and every other character stays whole, so `Diff.From()` and `Diff.To()` are always valid UTF-8. A name that PHP reduces to lead bytes, as in `--- \u{85}file`, is empty here.
 - **Typed options and errors:** `NewStrictUnifiedDiffOutputBuilder` replaces PHP's untyped `array<string, mixed>` options map with typed `StrictUnifiedOption` functional options and returns `*ConfigurationError` (unwrapping to `ErrConfiguration`) instead of throwing `ConfigurationException`.
 - **Concurrency safety:** PHP's `StrictUnifiedDiffOutputBuilder` mutates `$this->changed` during `getDiff()`. Go keeps all per-call state on the stack so builders, `Differ`, and `Parser` can be shared safely across goroutines.
 

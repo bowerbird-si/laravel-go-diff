@@ -132,8 +132,9 @@ func diffRange(a []string, aLo, aHi int, b []string, bLo, bHi int, out *[]Entry)
 		for i := aLo; i < aHi; i++ {
 			*out = append(*out, Entry{Line: a[i], Op: Removed})
 		}
-	} else {
-		xs, ys, xe, ye := findMiddleSnake(a, aLo, aHi, b, bLo, bHi)
+		// Both smaller ranges must be smaller than this one for the recursion to end.
+	} else if xs, ys, xe, ye, ok := findMiddleSnake(a, aLo, aHi, b, bLo, bHi); ok &&
+		(xs > 0 || ys > 0) && (xs < n || ys < m) {
 		diffRange(a, aLo, aLo+xs, b, bLo, bLo+ys, out)
 
 		for i := xs; i < xe; i++ {
@@ -141,6 +142,17 @@ func diffRange(a []string, aLo, aHi int, b []string, bLo, bHi int, out *[]Entry)
 		}
 
 		diffRange(a, aLo+xe, aHi, b, bLo+ye, bHi, out)
+	} else {
+		// PHP throws NoMiddleSnakeFoundException when the search finds nothing. Then, or with
+		// a snake that leaves a range unchanged, the range is emitted as removed then added
+		// instead of recursing forever.
+		for i := aLo; i < aHi; i++ {
+			*out = append(*out, Entry{Line: a[i], Op: Removed})
+		}
+
+		for j := bLo; j < bHi; j++ {
+			*out = append(*out, Entry{Line: b[j], Op: Added})
+		}
 	}
 
 	// Emit the deferred common suffix in original order.
@@ -149,7 +161,7 @@ func diffRange(a []string, aLo, aHi int, b []string, bLo, bHi int, out *[]Entry)
 	}
 }
 
-func findMiddleSnake(a []string, aLo, aHi int, b []string, bLo, bHi int) (int, int, int, int) {
+func findMiddleSnake(a []string, aLo, aHi int, b []string, bLo, bHi int) (int, int, int, int, bool) {
 	n := aHi - aLo
 	m := bHi - bLo
 	delta := n - m
@@ -184,7 +196,7 @@ func findMiddleSnake(a []string, aLo, aHi int, b []string, bLo, bHi int) (int, i
 			if deltaIsOdd {
 				kb := delta - k
 				if kb >= -(d-1) && kb <= d-1 && vf[offset+k]+vb[offset+kb] >= n {
-					return xs, ys, x, y
+					return xs, ys, x, y, true
 				}
 			}
 		}
@@ -212,12 +224,13 @@ func findMiddleSnake(a []string, aLo, aHi int, b []string, bLo, bHi int) (int, i
 			if !deltaIsOdd {
 				kf := delta - k
 				if kf >= -d && kf <= d && vf[offset+kf]+vb[offset+k] >= n {
-					return n - x, m - y, n - xs, m - ys
+					return n - x, m - y, n - xs, m - ys, true
 				}
 			}
 		}
 	}
 
-	// Unreachable when n > 0 and m > 0.
-	return 0, 0, 0, 0
+	// Unreachable when n > 0 and m > 0: Myers' bidirectional search always finds an
+	// overlapping path within maxD = (n + m + 1) / 2 steps.
+	return 0, 0, 0, 0, false
 }

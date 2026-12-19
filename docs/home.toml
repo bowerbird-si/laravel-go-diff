@@ -2,7 +2,7 @@
 # docs/index.md. Keep the claims in step with the README; every example here is checked against it.
 
 tagline = "Go port of sebastian/diff: Myers line diff engine, unified diff output builders, and unified diff parser."
-lead = "Compute line-by-line diffs with Eugene W. Myers' linear-space algorithm, render strict unified or diff-only output, and parse unified patches into Diff, Chunk, and Line structs. Verified byte-for-byte against 90 PHP-generated fixtures, with a stdlib-only core and a Laravel for Go adapter."
+lead = "Compute line-by-line diffs with Eugene W. Myers' linear-space algorithm, render strict unified or diff-only output, and parse unified patches into Diff, Chunk, and Line structs, with the output of sebastian/diff 9.0.1, a stdlib-only core and a Laravel for Go adapter."
 install = "go get github.com/bowerbird-si/laravel-go-diff"
 
 [[feature]]

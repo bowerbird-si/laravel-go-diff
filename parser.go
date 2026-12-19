@@ -7,6 +7,7 @@ import (
 	"math"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 )
 
 // Parser parses unified diff text (such as output from `git diff`, `diff -u`,
@@ -175,10 +176,15 @@ func splitParserLines(s string) []string {
 	return lines
 }
 
-// matchFileHeader matches PHP's #^---\h+"?(?P<file>[^\v\t"]+)# (or +++),
-// using PCRE2 non-/u byte classes:
+// matchFileHeader matches PHP's #^---\h+"?(?P<file>[^\v\t"]+)# (or +++) on UTF-8 input,
+// using PCRE2 non-/u classes:
 //   - \h: 0x09 ('\t'), 0x20 (' '), 0xa0
-//   - \v: 0x0a ('\n'), 0x0b ('\v'), 0x0c ('\f'), 0x0d ('\r'), 0x85
+//   - \v: 0x0a ('\n'), 0x0b ('\v'), 0x0c ('\f'), 0x0d ('\r'), and NEL (U+0085)
+//
+// One difference from PHP: the file name is text. PHP matches bytes and also ends a name at
+// the byte 0x85 inside other characters, such as 內 (U+5167), which leaves invalid UTF-8 in
+// [Diff.From] and [Diff.To]. Here those characters stay whole. The same header lines match:
+// a name that PHP reduces to lead bytes is empty.
 func matchFileHeader(line, prefix string) (string, bool) {
 	if !strings.HasPrefix(line, prefix) {
 		return "", false
@@ -200,15 +206,33 @@ func matchFileHeader(line, prefix string) (string, bool) {
 			q++
 		}
 		end := q
-		for end < len(line) && isFileNameByte(line[end]) {
-			end++
+		for end < len(line) && !endsFileName(line, end) {
+			_, size := utf8.DecodeRuneInString(line[end:])
+			end += size
 		}
-		if end > q {
+		// PHP's `+` needs one byte. A name that starts with NEL leaves only its lead
+		// byte there, and matches with an empty name.
+		if end > q || (end == q && startsWithNEL(line, q)) {
 			return line[q:end], true
 		}
 	}
 
 	return "", false
+}
+
+// endsFileName reports whether the character at index i in line ends a file name
+// (`[^\v\t"]`): a tab, a quote, a line break, or NEL.
+func endsFileName(line string, i int) bool {
+	switch line[i] {
+	case '\t', '"', '\n', '\v', '\f', '\r':
+		return true
+	}
+	return startsWithNEL(line, i)
+}
+
+// startsWithNEL reports whether line has the two bytes of U+0085 at index i.
+func startsWithNEL(line string, i int) bool {
+	return i+1 < len(line) && line[i] == 0xc2 && line[i+1] == 0x85
 }
 
 // matchMetadataHeader matches PHP's:
@@ -297,14 +321,6 @@ func matchChunkHeader(line string) (start, startRange, end, endRange int, ok boo
 
 func isHorizontalSpace(b byte) bool {
 	return b == ' ' || b == '\t' || b == 0xa0
-}
-
-func isVerticalSpace(b byte) bool {
-	return b == '\n' || b == '\v' || b == '\f' || b == '\r' || b == 0x85
-}
-
-func isFileNameByte(b byte) bool {
-	return b != '"' && b != '\t' && !isVerticalSpace(b)
 }
 
 func isPCRE2Space(b byte) bool {

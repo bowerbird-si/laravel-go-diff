@@ -291,3 +291,26 @@ func TestParser(t *testing.T) {
 		}
 	})
 }
+
+func TestParserFileNamesAreText(t *testing.T) {
+	parser := diff.NewParser()
+
+	// The NEL character ends a file name, as it does in PHP.
+	diffs := parser.Parse("--- a\u0085b\t2026-01-01\n+++ b\n@@ -1 +1 @@\n")
+	if len(diffs) != 1 || diffs[0].From() != "a" || diffs[0].To() != "b" {
+		t.Fatalf("NEL should end the file name: %+v", diffs)
+	}
+
+	// PHP matches this header too, with the one-byte name 0xc2; here the name is empty.
+	diffs = parser.Parse("--- \u0085b\n+++ b\n@@ -1 +1 @@\n")
+	if len(diffs) != 1 || diffs[0].From() != "" || diffs[0].To() != "b" {
+		t.Fatalf("a name PHP reduces to lead bytes should be empty: %+v", diffs)
+	}
+
+	// PHP matches bytes and cuts these names inside the character (its From() holds "a/" and
+	// the first byte of 內). The port reads text and keeps them.
+	diffs = parser.Parse("--- a/內容.txt\n+++ b/內容.txt\n@@ -1 +1 @@\n")
+	if len(diffs) != 1 || diffs[0].From() != "a/內容.txt" || diffs[0].To() != "b/內容.txt" {
+		t.Fatalf("non-ASCII file names should stay whole: %+v", diffs)
+	}
+}

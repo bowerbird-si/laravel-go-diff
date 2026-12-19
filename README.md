@@ -65,6 +65,7 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 ## Differences from PHP
 
 - **Associative PHP array keys (`differ.associative_array_keys`):** PHP's `Differ::diffToArray()` accepts hybrid `array<int|string, int|string>` inputs and compares both array keys and values during prefix trimming. Go slices (`[]string`) are positionally indexed, so `Differ.DiffLines` and `Differ.DiffLinesToArray` trim matching prefixes and suffixes by slice position.
+- **File names with non-ASCII characters (`parser.file_name_text`):** PHP's `Parser` matches bytes and ends a `---` or `+++` file name at the byte `0x85`. That byte is the NEL character, and it also occurs inside other characters, such as `內` (U+5167). PHP cuts such a name inside the character, so `Diff::from()` and `Diff::to()` return invalid UTF-8. This package reads text: the same header lines match, NEL ends a name, and every other character stays whole, so `Diff.From()` and `Diff.To()` are always valid UTF-8.
 - **Typed Go configuration options:** `NewStrictUnifiedDiffOutputBuilder` uses functional options (`WithFromFile`, `WithContextLines`, etc.) instead of an untyped PHP array, and returns a `*ConfigurationError` matching `ErrConfiguration` instead of throwing `ConfigurationException`.
 - **Concurrency safety:** `Differ`, `StrictUnifiedDiffOutputBuilder`, `DiffOnlyOutputBuilder`, and `Parser` keep no mutable per-call state and are safe for concurrent use.
 
