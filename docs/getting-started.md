@@ -5,7 +5,7 @@ Install laravel-go-diff, render your first unified diff with the framework-free 
 ## Prerequisites
 
 - Go 1.27 or newer.
-- Optional: `go.laravel.com` v0.3.0 if you use the `laraveldiff` adapter package.
+- Optional: `go.laravel.com` v0.4.0 if you use the `laraveldiff` adapter package.
 
 ## Install
 

@@ -41,7 +41,7 @@ matching one before you start:
 | Path | What |
 | --- | --- |
 | `*.go` | The framework-free, stdlib-only core package `diff` |
-| `laraveldiff/` | The Laravel for Go v0.3.0 integration package `laraveldiff` |
+| `laraveldiff/` | The Laravel for Go v0.4.0 integration package `laraveldiff` |
 | `docs/` | User documentation, published on oss.bowerbird.si |
 | `design/` | Specs and decisions |
 | `testdata/conformance/` | Synced PHP parity fixtures (owned by `bowerbird-si/laravel-rust-diff`) |
