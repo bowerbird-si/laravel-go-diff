@@ -68,8 +68,8 @@ func (p *Parser) Parse(input string) []Diff {
 		}
 
 		if _, startRange, _, endRange, ok := matchChunkHeader(line); ok {
-			fromLinesLeft = max(0, startRange)
-			toLinesLeft = max(0, endRange)
+			fromLinesLeft = startRange
+			toLinesLeft = endRange
 			collected = append(collected, line)
 			continue
 		}
@@ -115,9 +115,9 @@ func parseFileDiff(d *Diff, lines []string) {
 		if start, startRange, end, endRange, ok := matchChunkHeader(line); ok {
 			chunks = append(chunks, Chunk{
 				start:      start,
-				startRange: max(0, startRange),
+				startRange: startRange,
 				end:        end,
-				endRange:   max(0, endRange),
+				endRange:   endRange,
 				lines:      []Line{},
 			})
 			chunkIdx = len(chunks) - 1

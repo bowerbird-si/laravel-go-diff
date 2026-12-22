@@ -14,14 +14,14 @@ diffs := diff.NewParser().Parse(patch)
 Each returned `diff.Diff` represents one file pair:
 
 - `From()` and `To()` return the file labels extracted from `---` and `+++` headers (stripping surrounding quotes and tab-separated timestamps).
-- `Chunks()` returns a cloned slice of `diff.Chunk` values, and `All()` iterates index/chunk pairs with `range`.
+- `Chunks()` allocates and returns a deep copy of the `[]diff.Chunk` slice on every call; prefer `All()` to iterate index/chunk pairs with `range` without cloning the outer slice.
 - `SetChunks(chunks)` replaces the chunks on a `*diff.Diff`.
 
 Each `diff.Chunk` represents one `@@ -start,startRange +end,endRange @@` hunk:
 
 - `Start()`, `StartRange()`, `End()`, and `EndRange()` return the parsed integers. When a range is omitted (`@@ -50 +50 @@`), it defaults to `1`.
 - When a range is `0` (`@@ -49,0 +49,0 @@`), `Start()` or `End()` is the line number immediately before the insertion or deletion point, matching GNU `diff` and PHP's `sebastian/diff`.
-- `Lines()` returns a cloned slice of `diff.Line` values, and `All()` iterates index/line pairs with `range`.
+- `Lines()` allocates and returns a cloned slice of `diff.Line` values on every call; prefer `All()` to iterate index/line pairs with `range` without copying the line slice.
 - `SetLines(lines)` replaces the lines on a `*diff.Chunk`.
 
 Each `diff.Line` represents one line inside a hunk:

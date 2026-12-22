@@ -47,3 +47,9 @@ Diagnose common configuration errors, unexpected empty diffs, EOF newline marker
 - **Symptom:** Panic when calling `laraveldiff.From(ctx)`, `laraveldiff.Diff(ctx, ...)`, or `laraveldiff.Parse(ctx, ...)`.
 - **Cause:** Either `laraveldiff.New()` was not added to `laravel.Options.Packages`, or `ctx` was not derived from `app.Context(...)` or a Laravel request context.
 - **Fix:** Register `laraveldiff.New()` in `laravel.Options.Packages` and pass the request context (`r.Context()`) or `app.Context(ctx)`.
+
+## Slow diffs on large, completely disjoint inputs
+
+- **Symptom:** Diffing two very large inputs that share almost no lines takes noticeable CPU time.
+- **Cause:** Myers' linear-space algorithm runs in `O((N + M) · D)` time, where `D` is the edit distance (quadratic when `N` and `M` share nothing). Like PHP's `sebastian/diff`, `Differ` imposes no built-in input limit.
+- **Fix:** Bound input byte length or line count before calling `Differ.Diff` when diffing untrusted or very large files.

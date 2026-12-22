@@ -6,6 +6,14 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-22
+
+### Changed
+
+- Removed redundant `max(0, ...)` clamps on non-negative parsed hunk ranges in `Parser.Parse` and `parseFileDiff` (closes #7).
+- Documented `Diff.Chunks()` / `Chunk.Lines()` copying vs `All()` iteration in `model.go` and `docs/parsing.md`, and documented Myers `O((N + M) · D)` worst-case complexity in `docs/troubleshooting.md`.
+- Upgraded the package kit to v0.3.31 and added community support links (`SUPPORT.md` and README badge).
+
 ## [0.1.0] - 2026-12-19
 
 ### Added

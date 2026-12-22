@@ -153,7 +153,9 @@ func (c Chunk) EndRange() int {
 	return c.endRange
 }
 
-// Lines returns a copy of the chunk's lines. Corresponds to Chunk::lines in PHP.
+// Lines returns a cloned copy of the chunk's lines on every call. Prefer
+// [Chunk.All] to iterate over large hunks without copying the slice.
+// Corresponds to Chunk::lines in PHP.
 func (c Chunk) Lines() []Line {
 	if len(c.lines) == 0 {
 		return []Line{}
@@ -172,8 +174,8 @@ func (c *Chunk) SetLines(lines []Line) {
 	c.lines = copied
 }
 
-// All returns an iterator over the chunk's index and [Line] pairs. Corresponds
-// to Chunk::getIterator (IteratorAggregate) in PHP.
+// All returns a zero-copy iterator over the chunk's index and [Line] pairs.
+// Corresponds to Chunk::getIterator (IteratorAggregate) in PHP.
 func (c Chunk) All() iter.Seq2[int, Line] {
 	return func(yield func(int, Line) bool) {
 		for i, line := range c.lines {
@@ -215,8 +217,9 @@ func (d Diff) To() string {
 	return d.to
 }
 
-// Chunks returns a deep copy of the file diff's chunks. Corresponds to
-// Diff::chunks in PHP.
+// Chunks returns a deep copy of the file diff's chunks on every call. Prefer
+// [Diff.All] when iterating over diffs with many hunks.
+// Corresponds to Diff::chunks in PHP.
 func (d Diff) Chunks() []Chunk {
 	return cloneChunks(d.chunks)
 }
